@@ -1,0 +1,8 @@
+{
+  "name": "diff-grab",
+  "version": "1.0.0",
+  "description": "Utility for collecting git diffs from a project directory",
+  "main": "diff-grab.js",
+  "scripts": {},
+  "type": "module"
+}
