@@ -15,12 +15,18 @@ function parseArgs() {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--staged') {
       options.mode = 'staged';
-    } else if (args[i] === '--from' && args[i + 1]) {
-      options.fromCommit = args[i + 1];
-      options.mode = 'commit-range';
-      i++;
-    } else if (args[i] === '--to' && args[i + 1]) {
-      options.toCommit = args[i + 1];
+    } else if (args[i] === '--from..to' && args[i + 1]) {
+      const range = args[i + 1];
+      const parts = range.split('..');
+      
+      if (parts.length === 2 && parts[0] && parts[1]) {
+        options.fromCommit = parts[0];
+        options.toCommit = parts[1];
+        options.mode = 'commit-range';
+      } else {
+        console.error('Error: Invalid range format. Use --from..to <hash-from>..<hash-to>');
+        process.exit(1);
+      }
       i++;
     } else if (args[i] === '--output-filename' && args[i + 1]) {
       options.outputFilename = args[i + 1];
@@ -29,15 +35,15 @@ function parseArgs() {
   }
 
   if (!options.mode) {
-    console.error('Error: Mode is required. Use --staged or --from/--to options');
+    console.error('Error: Mode is required. Use --staged or --from..to options');
     console.log('Usage:');
     console.log('  node diff-grab.js --staged [--output-filename <filename>]');
-    console.log('  node diff-grab.js --from <commit-hash> --to <commit-hash> [--output-filename <filename>]');
+    console.log('  node diff-grab.js --from..to <hash-from>..<hash-to> [--output-filename <filename>]');
     process.exit(1);
   }
 
   if (options.mode === 'commit-range' && (!options.fromCommit || !options.toCommit)) {
-    console.error('Error: Both --from and --to options are required for commit range mode');
+    console.error('Error: Both commit hashes are required for --from..to option');
     process.exit(1);
   }
 

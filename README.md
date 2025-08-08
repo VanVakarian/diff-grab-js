@@ -31,14 +31,13 @@ No additional dependencies required - uses only Node.js built-in modules.
 node diff-grab.js --staged [options]
 
 # Commit range mode
-node diff-grab.js --from <hash-from> --to <hash-to> [options]
+node diff-grab.js --from..to <hash-from>..<hash-to> [options]
 ```
 
 ### Command Line Options
 
 - `--staged`: Save staged changes (git diff --cached)
-- `--from <commit-hash>`: Starting commit for range (not included)
-- `--to <commit-hash>`: Ending commit for range (included)
+- `--from..to <hash-from>..<hash-to>`: Compare commit range (from not included, to included)
 - `--output-filename` **(optional)**: Custom output file path
 
 ### Examples
@@ -49,14 +48,14 @@ node diff-grab.js --staged
 # Output: {OUTPUT_DIRECTORY}/my-project-staged.diff
 
 # Save diff between commits
-node diff-grab.js --from abc1234 --to def5678
+node diff-grab.js --from..to abc1234..def5678
 # Output: {OUTPUT_DIRECTORY}/my-project-abc1234-def5678.diff
 
 # Save to custom location
 node diff-grab.js --staged --output-filename /custom/path/my-changes.diff
 
 # Compare current branch with main
-node diff-grab.js --from main --to HEAD
+node diff-grab.js --from..to main..HEAD
 ```
 
 ## Configuration
